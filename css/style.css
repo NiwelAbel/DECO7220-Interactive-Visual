@@ -1,0 +1,531 @@
+/* ==========================================================================
+   DESIGN TOKENS — Edit anything here to restyle the entire dashboard
+   ========================================================================== */
+:root {
+
+    /* ── FONTS ─────────────────────────────────────────────────────────────
+       Change --font-base to any Google Font name after importing it above   */
+    --font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-size-xs:   10px;   /* Tiny labels, badges                        */
+    --font-size-sm:   12px;   /* Card titles, legend keys                    */
+    --font-size-md:   13px;   /* Body text, card subs                        */
+    --font-size-lg:   16px;   /* Chart titles                                */
+    --font-size-xl:   28px;   /* KPI card values                             */
+    --font-size-2xl:  32px;   /* Dashboard main heading                      */
+
+    /* Header & filter specific */
+    --font-size-subtitle:     22px;   /* Header subtitle                        */
+    --font-size-filter-label: 14px;   /* AGE GROUP / GENDER labels              */
+    --font-size-filter-btn:   14px;   /* Filter button text                     */
+    --font-weight-normal: 600;
+    --font-weight-bold:   700;
+    --font-weight-black:  800;
+
+    /* ── BACKGROUNDS & SURFACES ────────────────────────────────────────────*/
+    --bg-page:        #ffffff;   /* Page background                          */
+    --bg-card:        #ffffff;   /* Card / chart panel background            */
+    --bg-card-hover:  #f8fafc;   /* Card hover state                         */
+    --bg-card-active: #f1f5f9;   /* Card active/selected state               */
+    --bg-narrative:   #f5f3ff;   /* Click-to-reveal insight panel            */
+    --bg-legend:      #f8fafc;   /* Legend box background                    */
+    --bg-filter-hover:#f1f5f9;   /* Filter button hover                      */
+
+    /* ── BORDERS ───────────────────────────────────────────────────────────*/
+    --border-light:   #cbd5e1;
+    --border-active:  #94a3b8;
+    --border-radius:  8px;
+    --border-radius-sm: 4px;
+    --border-radius-xs: 3px;
+
+    /* ── TEXT ───────────────────────────────────────────────────────────────*/
+    --text-main:      #0f172a;   /* Primary text                             */
+    --text-muted:     #475569;   /* Secondary / label text                   */
+    --text-faint:     #94a3b8;   /* Hint / placeholder text                  */
+
+    /* ── BRAND / ACCENT COLOURS ─────────────────────────────────────────── */
+    --clr-purple:     #7c3aed;   /* Primary accent (filters, highlights)     */
+    --clr-cyan:       #06b6d4;   /* KPI card accent                          */
+    --clr-green:      #10b981;   /* KPI card accent / low-risk               */
+    --clr-pink:       #ec4899;   /* KPI card accent                          */
+    --clr-amber:      #f59e0b;   /* KPI card accent                          */
+    --clr-blue:       #3b82f6;   /* KPI card accent                          */
+    --clr-emerald:    #10b981;
+
+    /* ── HEADER & FILTER BAR THEME ─────────────────────────────────────── */
+    --header-bg:          #0f1629;   /* Dark navy header background            */
+    --header-bg-gradient: linear-gradient(135deg, #0f1629 0%, #1a2444 100%);
+    --header-text:        #ffffff;   /* Header title colour                    */
+    --header-subtitle:    #94a3b8;   /* Header subtitle colour                 */
+    --header-badge-bg:    #1e2d5a;   /* "2,000 Participants" badge background  */
+    --header-badge-text:  #a78bfa;   /* Badge text colour                      */
+    --header-border:      #1e2d5a;   /* Header bottom border                   */
+
+    --filter-bar-bg:      #131c35;   /* Filter row background                  */
+    --filter-bar-border:  #1e2d5a;   /* Filter row border                      */
+    --filter-btn-bg:      #1e2d5a;   /* Inactive filter button background      */
+    --filter-btn-text:    #94a3b8;   /* Inactive filter button text            */
+    --filter-btn-border:  #2d3f6e;   /* Inactive filter button border          */
+    --filter-btn-hover-bg:#2d3f6e;   /* Filter button hover background         */
+    --filter-btn-active-bg: #7c3aed; /* Active filter button background        */
+    --filter-btn-active-text: #ffffff;/* Active filter button text             */
+    --filter-label-text:  #ffffff;   /* "AGE GROUP:" / "GENDER:" label         */
+    --risk-low:       #16a34a;   /* Green  — Mental Health Score ≤ 45        */
+    --risk-moderate:  #ea580c;   /* Orange — Mental Health Score 46–64       */
+    --risk-high:      #dc2626;   /* Red    — Mental Health Score ≥ 65        */
+
+    /* ── RADIAL CHART — AGE GROUP COLOURS ──────────────────────────────── */
+    --age-13-20:      #3b82f6;   /* Blue                                     */
+    --age-21-30:      #f97316;   /* Orange                                   */
+    --age-31-40:      #ec4899;   /* Pink                                     */
+    --age-41-50:      #a855f7;   /* Purple                                   */
+    --age-51-60:      #f59e0b;   /* Amber                                    */
+    --age-61-65:      #10b981;   /* Green                                    */
+
+    /* ── SCATTER / BUBBLE CHART ─────────────────────────────────────────── */
+    --scatter-dot-opacity:  0.35;   /* Base opacity for scatter dots         */
+    --scatter-dot-opacity-hover: 0.85; /* Hover / locked dot opacity         */
+
+    /* ── ANIMATION DURATIONS ────────────────────────────────────────────── */
+    --anim-fast:    200ms;
+    --anim-mid:     400ms;
+    --anim-slow:    900ms;
+
+}
+
+/* ==========================================================================
+   BASE & LAYOUT
+   ========================================================================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    font-family: var(--font-base);
+    color: var(--text-main);
+}
+
+body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#dashboard-master-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.scrollable-workspace-frame {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.header-flex-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin-bottom: 0;
+    gap: 24px;
+    background: var(--header-bg-gradient);
+    padding: 20px 28px;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+}
+
+.dashboard-header {
+    flex: 0 0 auto;
+    min-width: 280px;
+}
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    margin-bottom: 0;
+}
+
+.dashboard-header h1 {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-black);
+    margin: 0 0 4px 0;
+    color: var(--header-text);
+}
+
+.subtitle {
+    color: var(--header-subtitle);
+    font-size: var(--font-size-subtitle);
+    margin: 0;
+}
+
+.header-badge {
+    background-color: var(--header-badge-bg);
+    color: var(--header-badge-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--filter-btn-border);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   FILTER BAR
+   ========================================================================== */
+.filter-container {
+    display: flex;
+    align-items: center;
+    background-color: var(--filter-bar-bg);
+    border: none;
+    border-top: 1px solid var(--filter-bar-border);
+    border-bottom: 1px solid var(--filter-bar-border);
+    padding: 12px 28px;
+    border-radius: 0;
+    gap: 12px;
+    width: 100%;
+    max-width: 1400px;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+}
+
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-label {
+    color: var(--filter-label-text);
+    font-size: var(--font-size-filter-label);
+    font-weight: var(--font-weight-black);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-right: 4px;
+}
+
+.filter-btn {
+    background-color: var(--filter-btn-bg);
+    border: 1px solid var(--filter-btn-border);
+    color: var(--filter-btn-text);
+    padding: 8px 18px;
+    font-size: var(--font-size-filter-btn);
+    font-weight: var(--font-weight-bold);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color var(--anim-fast), color var(--anim-fast);
+}
+
+.filter-btn:hover {
+    background-color: var(--filter-btn-hover-bg);
+    color: var(--header-text);
+}
+
+.filter-btn.active {
+    background-color: var(--filter-btn-active-bg);
+    color: var(--filter-btn-active-text);
+    border-color: var(--filter-btn-active-bg);
+    font-weight: var(--font-weight-bold);
+}
+
+.filter-divider {
+    color: var(--filter-btn-border);
+    font-size: 18px;
+    margin: 0 4px;
+}
+
+.filter-dropdown {
+    background-color: var(--filter-btn-bg);
+    border: 1px solid var(--filter-btn-border);
+    color: var(--header-text);
+    padding: 8px 36px 8px 14px;
+    font-size: var(--font-size-filter-btn);
+    font-weight: var(--font-weight-bold);
+    border-radius: 20px;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: border-color var(--anim-fast), background-color var(--anim-fast);
+    min-width: 150px;
+}
+
+.filter-dropdown:hover {
+    border-color: var(--clr-purple);
+    background-color: var(--filter-btn-hover-bg);
+}
+
+.filter-dropdown:focus {
+    border-color: var(--clr-purple);
+    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.25);
+}
+
+.filter-dropdown option {
+    background-color: #1e2d5a;
+    color: var(--header-text);
+    font-weight: var(--font-weight-normal);
+}
+
+/* ==========================================================================
+   KPI STATS CARDS
+   ========================================================================== */
+.stats-cards-outer-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin-bottom: 20px;
+    margin-top: 24px;
+}
+
+.stats-card-row {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.metric-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    flex: 1;
+    min-width: 170px;
+    border-top: 4px solid transparent;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform var(--anim-mid) ease,
+                box-shadow var(--anim-mid) ease,
+                background-color var(--anim-fast) ease;
+}
+
+.metric-card:hover {
+    background-color: var(--bg-card-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08);
+}
+
+.metric-card.active-card {
+    background-color: var(--bg-card-active);
+    border-color: var(--border-active);
+}
+
+/* Card accent top borders */
+.metric-card.slate  { border-top-color: #64748b; }
+.metric-card.cyan   { border-top-color: var(--clr-cyan); }
+.metric-card.green  { border-top-color: var(--clr-green); }
+.metric-card.pink   { border-top-color: var(--clr-pink); }
+.metric-card.amber  { border-top-color: var(--clr-amber); }
+.metric-card.blue   { border-top-color: var(--clr-blue); }
+
+.card-title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.card-value {
+    font-size: 22px;
+    font-weight: var(--font-weight-black);
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.card-sub {
+    font-size: 13px;
+    font-weight: var(--font-weight-bold);
+    color: #334155;
+}
+
+/* ==========================================================================
+   NARRATIVE / INSIGHT BOX
+   ========================================================================== */
+.narrative-outer-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 24px;
+}
+
+.narrative-text-box {
+    background-color: var(--bg-narrative);
+    padding: 16px 20px;
+    border-radius: var(--border-radius-sm);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-main);
+    display: none;
+}
+
+/* ==========================================================================
+   CHART GRID & PANELS
+   ========================================================================== */
+.dashboard-visual-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    max-width: 1400px;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+}
+
+.dashboard-visual-grid .chart-outer-wrapper {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+}
+
+.chart-box-title {
+    margin: 0 0 14px 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   CHART HEADER BAR (dark, like header but lighter)
+   ========================================================================== */
+.chart-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: linear-gradient(135deg, #1e2d5a 0%, #2d3f6e 100%);
+    padding: 16px 20px;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    margin: -24px -24px 20px -24px;
+}
+
+.chart-box-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: var(--font-weight-black);
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   CHART CONTROLS (DROPDOWNS)
+   ========================================================================== */
+.scatter-controls-stacked {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+    justify-content: flex-end;
+}
+
+.inline-chart-control {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 0;
+    width: auto;
+    min-width: 160px;
+}
+
+.inline-chart-control label {
+    font-size: 10px;
+    font-weight: var(--font-weight-bold);
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.inline-chart-control select {
+    background-color: #1e2d5a;
+    border: 1px solid #2d3f6e;
+    color: #ffffff;
+    padding: 6px 28px 6px 10px;
+    font-size: 12px;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+}
+
+.inline-chart-control select:hover {
+    border-color: var(--clr-purple);
+}
+
+/* ==========================================================================
+   SCATTER LEGEND
+   ========================================================================== */
+.scatter-legend-container {
+    background-color: var(--bg-legend);
+    border: 1px solid var(--border-light);
+    padding: 10px 16px;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 14px;
+    box-sizing: border-box;
+}
+
+.legend-label {
+    font-size: 16px;
+    font-weight: var(--font-weight-black);
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-main);
+}
+
+.dot-key    { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.red-key    { background-color: var(--risk-high); }
+.orange-key { background-color: var(--risk-moderate); }
+.green-key  { background-color: var(--risk-low); }
+
+/* ==========================================================================
+   CHART CONTAINERS
+   ========================================================================== */
+#column-vis-container,
+#vis-container {
+    width: 100%;
+    display: block;
+    min-height: 330px;
+}
